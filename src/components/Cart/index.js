@@ -4,6 +4,7 @@ import Header from '../Header'
 import EmptyCartView from '../EmptyCartView'
 import CartListView from '../CartListView'
 import CartSummary from '../CartSummary'
+import PaymentPopup from '../PaymentPopup'
 
 import './index.css'
 
@@ -11,6 +12,8 @@ const Cart = () => (
   <CartContext.Consumer>
     {value => {
       const {cartList, removeAllCartItems} = value
+      const getTotalPrice = () =>
+        cartList.reduce((total, item) => total + item.price * item.quantity, 0)
       const showEmptyView = cartList.length === 0
       const onClickRemoveAllBtn = () => {
         removeAllCartItems()
@@ -34,6 +37,10 @@ const Cart = () => (
                 </button>
                 <CartListView />
                 <CartSummary />
+                <PaymentPopup
+                  cartItems={cartList}
+                  totalPrice={getTotalPrice()}
+                />
               </div>
             )}
           </div>
